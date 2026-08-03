@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>İlanlar - Emlak Atlası</title>
+
+  <link rel="stylesheet" href="/site/fonts/icomoon/style.css" />
+  <link rel="stylesheet" href="/site/fonts/flaticon/font/flaticon.css" />
+  <link rel="stylesheet" href="/site/css/tiny-slider.css" />
+  <link rel="stylesheet" href="/site/css/aos.css" />
+  <link rel="stylesheet" href="/site/css/style.css" />
+</head>
+
+<body>
+
+  <%- include('../partials/header') %>
+
+    <div class="hero page-inner overlay" style="background-image: url('/site/images/hero_bg_1.jpg')">
+      <div class="container">
+        <div class="row justify-content-center align-items-center">
+          <div class="col-lg-9 text-center mt-5">
+            <h1 class="heading" data-aos="fade-up">İlanlar</h1>
+
+            <% if (typeof search !=='undefined' && search) { %>
+              <p class="text-center text-white-50">
+                "<%= search %>" için arama sonuçları
+              </p>
+              <% } %>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section-properties">
+      <div class="container">
+
+        <!-- FİLTRELEME ALANI -->
+        <div class="row mb-5 justify-content-center" style="margin-top: -45px; position: relative; z-index: 10;">
+          <div class="col-lg-10">
+            <form action="/ilanlar" method="GET" class="bg-white p-2 shadow" style="border-radius: 50px;">
+              <div class="row g-0 align-items-center">
+
+                <div class="col-md-4 mb-2 mb-md-0 px-3">
+                  <input type="text" name="q" class="form-control border-0"
+                    placeholder="Şehir, ilçe veya başlık arayın..."
+                    value="<%= typeof search !== 'undefined' ? search : '' %>"
+                    style="box-shadow: none; font-size: 0.95rem; background: transparent;">
+                </div>
+
+                <div class="col-md-3 mb-2 mb-md-0 px-3" style="border-left: 1px solid #e9ecef;">
+                  <select name="durum" class="form-control border-0 text-muted"
+                    style="box-shadow: none; font-size: 0.95rem; cursor: pointer; background: transparent; appearance: auto;">
+                    <option value="">Durum (Tümü)</option>
+                    <option value="Satılık" <%=typeof durum !=='undefined' && durum==='Satılık' ? 'selected' : '' %>
+                      >Satılık</option>
+                    <option value="Kiralık" <%=typeof durum !=='undefined' && durum==='Kiralık' ? 'selected' : '' %>
+                      >Kiralık</option>
+                  </select>
+                </div>
+
+                <div class="col-md-3 mb-3 mb-md-0 px-3" style="border-left: 1px solid #e9ecef;">
+                  <select name="tur" class="form-control border-0 text-muted"
+                    style="box-shadow: none; font-size: 0.95rem; cursor: pointer; background: transparent; appearance: auto;">
+                    <option value="">Emlak Tipi (Tümü)</option>
+                    <option value="Daire" <%=typeof tur !=='undefined' && tur==='Daire' ? 'selected' : '' %>>Daire
+                    </option>
+                    <option value="Villa" <%=typeof tur !=='undefined' && tur==='Villa' ? 'selected' : '' %>>Villa
+                    </option>
+                    <option value="Arsa" <%=typeof tur !=='undefined' && tur==='Arsa' ? 'selected' : '' %>>Arsa</option>
+                    <option value="İş Yeri" <%=typeof tur !=='undefined' && tur==='İş Yeri' ? 'selected' : '' %>>İş Yeri
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-2 px-1">
+                  <button type="submit" class="btn btn-primary w-100 m-0"
+                    style="border-radius: 40px; padding: 12px; font-weight: 500;">
+                    Filtrele
+                  </button>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="row">
+
+          <% if (properties.length===0) { %>
+            <div class="col-12">
+              <p>Henüz ilan eklenmemiş.</p>
+            </div>
+            <% } %>
+
+              <% properties.forEach(item=> { %>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 mb-4">
+                  <div class="property-item mb-30">
+                    <a href="/ilan/<%= item.slug %>" class="img">
+                      <img src="<%= item.cover_image || '/site/images/img_1.jpg' %>" alt="<%= item.title %>"
+                        class="img-fluid" style="width:100%; height:380px; object-fit:cover;" />
+                    </a>
+
+                    <div class="property-content">
+                      <div class="price mb-2">
+                        <span>
+                          <%= Number(item.price).toLocaleString('tr-TR') %> TL
+                        </span>
+                      </div>
+
+                      <div>
+                        <span class="d-block mb-2 text-black-50">
+                          <%= item.district %> / <%= item.city %>
+                        </span>
+
+                        <span class="city d-block mb-3">
+                          <%= item.title %>
+                        </span>
+
+                        <div class="specs d-flex mb-4">
+                          <span class="d-block d-flex align-items-center me-3">
+                            <span class="icon-bed me-2"></span>
+                            <span class="caption">
+                              <%= item.room_count || '-' %>
+                            </span>
+                          </span>
+
+                          <span class="d-block d-flex align-items-center">
+                            <span class="icon-home2 me-2"></span>
+                            <span class="caption">
+                              <%= item.area || '-' %> m²
+                            </span>
+                          </span>
+                        </div>
+
+                        <a href="/ilan/<%= item.slug %>" class="btn btn-primary py-2 px-3">
+                          Detayları Gör
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <% }) %>
+
+        </div>
+      </div>
+    </div>
+
+
+    <%- include('../partials/footer') %>
+      <script src="/site/js/bootstrap.bundle.min.js"></script>
+      <script src="/site/js/tiny-slider.js"></script>
+      <script src="/site/js/aos.js"></script>
+      <script src="/site/js/navbar.js"></script>
+      <script src="/site/js/custom.js"></script>
+</body>
+
+</html>

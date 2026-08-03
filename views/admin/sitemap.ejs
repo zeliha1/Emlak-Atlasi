@@ -1,0 +1,69 @@
+<%- include('../partials/admin/header', { title: 'Sitemap Yönetimi' }) %>
+<%- include('../partials/admin/sidebar') %>
+
+
+<div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;" class="animate-fade">
+    
+    <!-- İlan Linkleri -->
+    <div class="table-container">
+        <div style="padding: 1.5rem; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--glass-border);">
+            <h4 style="margin: 0;"><i class="fas fa-home" style="color: var(--primary);"></i> İlan Linkleri</h4>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Başlık</th>
+                    <th>URL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% properties.forEach(item => { %>
+                    <tr>
+                        <td><%= item.title %></td>
+                        <td>
+                            <a href="/ilan/<%= item.slug %>" target="_blank" style="color: var(--accent); font-size: 0.8rem;">
+                                /ilan/<%= item.slug %>
+                            </a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Haber Linkleri -->
+    <div class="table-container">
+        <div style="padding: 1.5rem; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--glass-border);">
+            <h4 style="margin: 0;"><i class="fas fa-newspaper" style="color: var(--secondary);"></i> Haber Linkleri</h4>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Başlık</th>
+                    <th>URL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% news.forEach(item => { %>
+                    <tr>
+                        <td><%= item.title %></td>
+                        <td>
+                            <a href="/haber/<%= item.slug %>" target="_blank" style="color: var(--accent); font-size: 0.8rem;">
+                                /haber/<%= item.slug %>
+                            </a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<div class="stat-card" style="margin-top: 2rem;">
+    <a href="/sitemap.xml" target="_blank" class="btn-modern btn-primary">
+        <i class="fas fa-file-code"></i> sitemap.xml Dosyasını Aç
+    </a>
+</div>
+
+<%- include('../partials/admin/footer') %>

@@ -1,0 +1,100 @@
+<footer class="site-footer">
+  <div class="container">
+
+    <div class="row">
+
+      <div class="col-lg-4">
+        <div class="widget">
+          <h3>İletişim</h3>
+
+          <address>İstanbul, Türkiye</address>
+
+          <ul class="list-unstyled links">
+            <li><a href="tel://905555555555">+90 555 555 55 55</a></li>
+            <li><a href="mailto:info@emlakatlasi.com">info@emlakatlasi.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="widget">
+          <h3>Hızlı Erişim</h3>
+
+          <ul class="list-unstyled links">
+
+            <% if (footerLinks && footerLinks.length > 0) { %>
+
+              <% footerLinks.forEach(function(link) { %>
+                <li>
+                  <a href="<%= link.url %>">
+                    <%= link.title %>
+                  </a>
+                </li>
+              <% }) %>
+
+            <% } else { %>
+
+              <li><a href="/">Anasayfa</a></li>
+              <li><a href="/ilanlar">İlanlar</a></li>
+              <li><a href="/haberler">Haberler</a></li>
+              <li><a href="/iletisim">İletişim</a></li>
+
+            <% } %>
+
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="widget">
+          <h3>Sosyal Medya</h3>
+
+          <ul class="list-unstyled social">
+
+            <li>
+              <a href="#">
+                <span class="icon-instagram"></span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#">
+                <span class="icon-twitter"></span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#">
+                <span class="icon-facebook"></span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#">
+                <span class="icon-linkedin"></span>
+              </a>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="row mt-5">
+      <div class="col-12 text-center">
+        <p>
+          Copyright © 2026 Emlak Atlası -
+          Tüm Hakları Saklıdır.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+  io();
+</script>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title || 'Admin Panel' %></title>
+
+  <link rel="stylesheet" href="/admin/css/adminlte.min.css">
+</head>
+
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+
+  <%- include('../partials/admin-header') %>
+  <%- include('../partials/admin-sidebar') %>
+
+  <div class="content-wrapper p-3">
+    <%- body %>
+  </div>
+
+</div>
+
+<script src="/admin/js/adminlte.min.js"></script>
+</body>
+</html>

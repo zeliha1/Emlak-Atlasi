@@ -1,0 +1,57 @@
+<%- include('../partials/admin/header', { title: 'Haber Düzenle' }) %>
+    <%- include('../partials/admin/sidebar') %>
+
+
+        <div class="form-card animate-fade">
+
+                        <form action="/admin/news/edit/<%= news.id %>?_csrf=<%= csrfToken %>" method="POST"
+                            enctype="multipart/form-data">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                            <div class="form-body">
+
+                                <% if (error) { %>
+                                    <div class="alert alert-danger">
+                                        <%= error %>
+                                    </div>
+                                    <% } %>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Haber Başlığı</label>
+                                            <input type="text" name="title" class="form-control"
+                                                value="<%= news.title %>" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Haber İçeriği</label>
+                                            <textarea name="content" class="form-control" rows="8"
+                                                required><%= news.content %></textarea>
+                                        </div>
+
+                                        <% if (news.image_path) { %>
+                                            <div class="mb-3">
+                                                <label class="form-label">Mevcut Görsel</label><br>
+                                                <img src="<%= news.image_path %>" width="180" class="rounded">
+                                            </div>
+                                            <% } %>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label">Yeni Görsel</label>
+                                                    <input type="file" name="image" class="form-control"
+                                                        accept="image/*">
+                                                </div>
+
+                            </div>
+
+                            <div style="display: flex; gap: 1rem; margin-top: 3rem;">
+                                <button type="submit" class="btn-modern btn-primary" style="flex: 1; justify-content: center;">
+                                    <i class="fas fa-save"></i> Değişiklikleri Kaydet
+                                </button>
+                                <a href="/admin/news" class="btn-modern" style="background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--glass-border);">
+                                    İptal Et / Geri Dön
+                                </a>
+                            </div>
+                        </form>
+        </div>
+
+        <%- include('../partials/admin/footer') %>

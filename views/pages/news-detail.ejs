@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title><%= news.title %> - Emlak Atlası</title>
+
+  <link rel="stylesheet" href="/site/fonts/icomoon/style.css" />
+  <link rel="stylesheet" href="/site/fonts/flaticon/font/flaticon.css" />
+  <link rel="stylesheet" href="/site/css/tiny-slider.css" />
+  <link rel="stylesheet" href="/site/css/aos.css" />
+  <link rel="stylesheet" href="/site/css/style.css" />
+</head>
+<body>
+<%- include('../partials/header') %>
+
+
+<div class="hero page-inner overlay" style="background-image: url('/site/images/hero_bg_2.jpg')">
+  <div class="container">
+    <div class="row justify-content-center align-items-center">
+      <div class="col-lg-9 text-center mt-5">
+        <h1 class="heading" data-aos="fade-up"><%= news.title %></h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <% if (news.image_path) { %>
+          <img 
+            src="<%= news.image_path %>" 
+            alt="<%= news.title %>" 
+            class="img-fluid rounded mb-4"
+            style="width:100%; max-height:450px; object-fit:cover;"
+          >
+        <% } %>
+
+        <p class="text-black-50">
+          <%= new Date(news.created_at).toLocaleDateString('tr-TR') %>
+        </p>
+
+        <p style="font-size:18px; line-height:1.8;">
+          <%= news.content %>
+        </p>
+
+        <a href="/haberler" class="btn btn-primary mt-3">Haberlere Dön</a>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<%- include('../partials/footer') %>
+<script src="/site/js/bootstrap.bundle.min.js"></script>
+<script src="/site/js/tiny-slider.js"></script>
+<script src="/site/js/aos.js"></script>
+<script src="/site/js/navbar.js"></script>
+<script src="/site/js/custom.js"></script>
+</body>
+</html>

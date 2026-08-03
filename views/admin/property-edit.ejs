@@ -1,0 +1,125 @@
+<%- include('../partials/admin/header', { title: 'İlan Düzenle' }) %>
+    <%- include('../partials/admin/sidebar') %>
+
+        <div class="form-card animate-fade">
+
+                        <form action="/admin/properties/edit/<%= property.id %>?_csrf=<%= csrfToken %>" method="POST"
+                            enctype="multipart/form-data">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                            <div class="form-body">
+
+                                <% if (error) { %>
+                                    <div class="alert alert-danger">
+                                        <%= error %>
+                                    </div>
+                                    <% } %>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">İlan Başlığı</label>
+                                            <input type="text" name="title" class="form-control"
+                                                value="<%= property.title %>" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Açıklama</label>
+                                            <textarea name="description" class="form-control" rows="4"
+                                                required><%= property.description %></textarea>
+                                        </div>
+
+                                        <div class="form-grid">
+                                            <div class="form-group">
+                                                <label class="form-label">Fiyat</label>
+                                                <input type="number" name="price" class="form-control"
+                                                    value="<%= property.price %>" required>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label">Metrekare</label>
+                                                <input type="number" name="area" class="form-control"
+                                                    value="<%= property.area %>">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-grid">
+                                            <div class="form-group">
+                                                <label class="form-label">Şehir</label>
+                                                <input type="text" name="city" class="form-control"
+                                                    value="<%= property.city %>" required>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label">İlçe</label>
+                                                <input type="text" name="district" class="form-control"
+                                                    value="<%= property.district %>" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Adres</label>
+                                            <input type="text" name="address" class="form-control"
+                                                value="<%= property.address %>">
+                                        </div>
+
+                                        <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+                                            <div class="form-group">
+                                                <label class="form-label">İlan Türü</label>
+                                                <select name="property_type" class="form-control" required
+                                                    style="appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1rem;">
+                                                    <option value="daire" <%=property.property_type==='daire' ? 'selected' : '' %>>Daire</option>
+                                                    <option value="villa" <%=property.property_type==='villa' ? 'selected' : '' %>>Villa</option>
+                                                    <option value="arsa" <%=property.property_type==='arsa' ? 'selected' : '' %>>Arsa</option>
+                                                    <option value="ofis" <%=property.property_type==='ofis' ? 'selected' : '' %>>Ofis</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label">Durum</label>
+                                                <select name="status" class="form-control" required
+                                                    style="appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1rem;">
+                                                    <option value="satilik" <%=property.status==='satilik' ? 'selected' : '' %>>Satılık</option>
+                                                    <option value="kiralik" <%=property.status==='kiralik' ? 'selected' : '' %>>Kiralık</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label">Oda Sayısı</label>
+                                                <input type="text" name="room_count" class="form-control"
+                                                    value="<%= property.room_count %>">
+                                            </div>
+                                        </div>
+
+                                        <% if (property.cover_image) { %>
+                                            <div class="mb-3">
+                                                <label class="form-label">Mevcut Resim</label><br>
+                                                <img src="<%= property.cover_image %>" width="160" class="rounded">
+                                            </div>
+                                            <% } %>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label">Yeni Kapak Resmi</label>
+                                                    <input type="file" name="image" class="form-control"
+                                                        accept="image/*">
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label">Galeri Görselleri Ekle (Çoklu Seçim)</label>
+                                                    <input type="file" name="gallery" class="form-control"
+                                                        accept="image/*" multiple>
+                                                    <small style="color: var(--text-muted);">Yeni seçilen resimler mevcut galeriye eklenecektir.</small>
+                                                </div>
+
+                            </div>
+
+                            <div style="display: flex; gap: 1rem; margin-top: 3rem;">
+                                <button type="submit" class="btn-modern btn-primary" style="flex: 1; justify-content: center;">
+                                    <i class="fas fa-save"></i> Değişiklikleri Kaydet
+                                </button>
+                                <a href="/admin/properties" class="btn-modern" style="background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--glass-border);">
+                                    İptal Et / Geri Dön
+                                </a>
+                            </div>
+                        </form>
+        </div>
+
+        <%- include('../partials/admin/footer') %>

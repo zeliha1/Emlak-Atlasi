@@ -1,0 +1,79 @@
+<%- include('../partials/admin/header', { title: 'Dashboard' }) %>
+<%- include('../partials/admin/sidebar') %>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fas fa-home"></i>
+        </div>
+        <div class="stat-value"><%= propertyCount %></div>
+        <div class="stat-label">Toplam İlan</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon" style="color: var(--secondary);">
+            <i class="fas fa-newspaper"></i>
+        </div>
+        <div class="stat-value"><%= newsCount %></div>
+        <div class="stat-label">Toplam Haber</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon" style="color: var(--accent);">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-value"><%= userCount %></div>
+        <div class="stat-label">Kullanıcılar</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon" style="color: #fbbf24;">
+            <i class="fas fa-eye"></i>
+        </div>
+        <div class="stat-value" id="onlineCount">0</div>
+        <div class="stat-label">Online Kullanıcı</div>
+    </div>
+</div>
+
+<div class="row" style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+    <div class="table-container">
+        <div style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin: 0;">Son İlanlar</h3>
+            <a href="/admin/properties" class="btn-modern btn-primary" style="font-size: 0.8rem; padding: 6px 16px;">Tümünü Gör</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>İlan Başlığı</th>
+                    <th>Fiyat</th>
+                    <th>Tarih</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="3" style="text-align: center; color: var(--text-muted);">Son ilanları listelemek için veritabanı sorgusu eklenebilir.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="stat-card" style="height: fit-content;">
+        <h3>Ziyaretçi İstatistiği</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 1rem 0;">Toplam ziyaretçi sayısı:</p>
+        <div class="stat-value" style="font-size: 3rem; color: var(--accent);"><%= visitorCount %></div>
+
+    </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io();
+    socket.on("onlineCount", (count) => {
+        const onlineCountEl = document.getElementById("onlineCount");
+        if (onlineCountEl) {
+            onlineCountEl.textContent = count;
+        }
+    });
+</script>
+
+<%- include('../partials/admin/footer') %>

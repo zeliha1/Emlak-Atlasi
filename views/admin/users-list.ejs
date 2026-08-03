@@ -1,0 +1,47 @@
+<%- include('../partials/admin/header', { title: 'Kullanıcılar' }) %>
+<%- include('../partials/admin/sidebar') %>
+
+<div style="margin-bottom: 2rem;">
+    <h3 style="margin: 0; font-size: 1.5rem;">Kullanıcı Yönetimi</h3>
+    <p style="color: var(--text-muted); font-size: 0.9rem;">Sisteme kayıtlı tüm kullanıcıları ve rollerini buradan görebilirsiniz.</p>
+</div>
+
+<div class="table-container animate-fade">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>E-Posta</th>
+                <th>Rol</th>
+                <th>Kayıt Tarihi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% users.forEach(item => { %>
+                <tr>
+                    <td style="font-weight: 600; color: var(--accent);">#<%= item.id %></td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div class="user-avatar" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                                <%= item.name.charAt(0) %>
+                            </div>
+                            <span style="font-weight: 500;"><%= item.name %></span>
+                        </div>
+                    </td>
+                    <td><%= item.email %></td>
+                    <td>
+                        <span class="role-badge <%= item.role === 'admin' ? 'role-admin' : 'role-user' %>">
+                            <%= item.role.toUpperCase() %>
+                        </span>
+                    </td>
+                    <td>
+                        <%= new Date(item.created_at).toLocaleDateString('tr-TR') %>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/admin/footer') %>

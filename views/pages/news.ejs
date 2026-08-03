@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Haberler - Emlak Atlası</title>
+
+  <link rel="stylesheet" href="/site/fonts/icomoon/style.css" />
+  <link rel="stylesheet" href="/site/fonts/flaticon/font/flaticon.css" />
+  <link rel="stylesheet" href="/site/css/tiny-slider.css" />
+  <link rel="stylesheet" href="/site/css/aos.css" />
+  <link rel="stylesheet" href="/site/css/style.css" />
+</head>
+
+<body>
+
+  <%- include('../partials/header') %>
+
+    <div class="hero page-inner overlay" style="background-image: url('/site/images/hero_bg_1.jpg')">
+      <div class="container">
+        <div class="row justify-content-center align-items-center">
+          <div class="col-lg-9 text-center mt-5">
+            <h1 class="heading" data-aos="fade-up">Duyuru ve Haberler</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+        <div class="row">
+
+          <% if (news.length===0) { %>
+            <div class="col-12">
+              <p>Henüz haber eklenmemiş.</p>
+            </div>
+            <% } %>
+
+              <% news.forEach(item=> { %>
+                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 mb-4">
+                  <div class="property-item">
+                    <a href="/haber/<%= item.slug %>" class="img">
+                      <img src="<%= item.image_path || '/site/images/img_1.jpg' %>" alt="<%= item.title %>"
+                        class="img-fluid" style="width:100%; height:320px; border-radius: 8px 8px 0 0;" />
+                    </a>
+
+                    <div class="property-content">
+                      <div>
+                        <span class="d-block mb-2 text-black-50">
+                          <%= new Date(item.created_at).toLocaleDateString('tr-TR') %>
+                        </span>
+
+                        <span class="city d-block mb-3">
+                          <%= item.title %>
+                        </span>
+
+                        <p>
+                          <%= item.content.substring(0, 120) %>...
+                        </p>
+
+                        <a href="/haber/<%= item.slug %>" class="btn btn-primary py-2 px-3">
+                          Devamını Oku
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <% }) %>
+
+        </div>
+      </div>
+    </div>
+
+
+    <%- include('../partials/footer') %>
+      <script src="/site/js/bootstrap.bundle.min.js"></script>
+      <script src="/site/js/tiny-slider.js"></script>
+      <script src="/site/js/aos.js"></script>
+      <script src="/site/js/navbar.js"></script>
+      <script src="/site/js/custom.js"></script>
+</body>
+
+</html>

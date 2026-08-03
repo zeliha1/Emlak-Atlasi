@@ -1,0 +1,82 @@
+<nav class="site-nav">
+  <div class="container">
+    <div class="menu-bg-wrap">
+      <div class="site-navigation">
+
+        <a href="/" class="logo m-0 float-start d-flex align-items-center" style="gap: 4px;">
+
+          <img src="/site/images/logo.png" alt="Emlak Atlası" style="
+      height: 120px;
+      width: auto;
+      object-fit: contain;
+      margin-top: -30px;
+      margin-bottom: -40px;
+    ">
+
+          <span style="
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      margin-left: -25px;
+    ">
+            Emlak Atlası
+          </span>
+
+        </a>
+
+        <ul class="js-clone-nav d-none d-lg-inline-block text-start site-menu float-end">
+
+          <% const menuLinks=navbarLinks && navbarLinks.length> 0
+            ? navbarLinks
+            : [
+            { title: 'Ana Sayfa', url: '/' },
+            { title: 'İlanlar', url: '/ilanlar' },
+            { title: 'Haberler', url: '/haberler' },
+            { title: 'İletişim', url: '/iletisim' }
+            ];
+            %>
+
+            <% menuLinks.forEach(function(link) { %>
+
+              <% if (link.title.toLowerCase()==='ilanlar' || link.url==='/ilanlar' ) { %>
+                <li class="has-children">
+                  <a href="/ilanlar">İlanlar</a>
+                  <ul class="dropdown">
+                    <li><a href="/ilanlar?durum=satilik">Satılık İlanlar</a></li>
+                    <li><a href="/ilanlar?durum=kiralik">Kiralık İlanlar</a></li>
+                  </ul>
+                </li>
+                <% } else { %>
+                  <li>
+                    <a href="<%= link.url %>">
+                      <%= link.title %>
+                    </a>
+                  </li>
+                  <% } %>
+
+                    <% }) %>
+
+  <% if (!user) { %>
+    <li class="ms-lg-2">
+      <a href="/login">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-top: -3px; margin-right: 4px;">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        Giriş / Üye Ol
+      </a>
+    </li>
+  <% } else { %>
+    <% if (user.role === 'admin') { %>
+      <li class="ms-lg-2"><a href="/admin"><i class="fas fa-cog" style="vertical-align: middle; margin-top: -2px; margin-right: 4px;"></i> Admin Panel</a></li>
+    <% } %>
+    <li><a href="/logout" class="text-danger"><i class="fas fa-sign-out-alt" style="vertical-align: middle; margin-top: -2px; margin-right: 4px;"></i> Çıkış Yap</a></li>
+  <% } %>
+
+        </ul>
+
+      </div>
+    </div>
+  </div>
+</nav>

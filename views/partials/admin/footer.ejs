@@ -1,0 +1,12 @@
+</main>
+</div><!-- end app-container -->
+
+<script>
+    // Animation trigger for cards
+    document.querySelectorAll('.stat-card').forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.animation = `fadeIn 0.6s ease forwards ${index * 0.1}s`;
+    });
+</script>
+</body>
+</html>

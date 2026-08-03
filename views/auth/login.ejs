@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Giriş Yap - Emlak Atlası</title>
+  <link rel="stylesheet" href="/site/css/style.css">
+</head>
+<body>
+
+  <div class="container" style="max-width: 500px; padding-top: 80px;">
+    <h2 class="mb-4">Giriş Yap</h2>
+
+    <% if (error) { %>
+      <div style="color: red; margin-bottom: 15px;"><%= error %></div>
+    <% } %>
+
+    <form action="/login" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="mb-3">
+        <label>E-posta</label>
+        <input type="email" name="email" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Şifre</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+    </form>
+
+    <p class="mt-3">
+      Hesabın yok mu? <a href="/register">Kayıt Ol</a>
+    </p>
+  </div>
+
+</body>
+</html>

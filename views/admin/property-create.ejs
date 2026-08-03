@@ -1,0 +1,123 @@
+<%- include('../partials/admin/header', { title: 'İlan Ekle' }) %>
+    <%- include('../partials/admin/sidebar') %>
+
+
+        <div class="form-card animate-fade">
+            <form action="/admin/properties/create?_csrf=<%= csrfToken %>" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                <% if (error) { %>
+                    <div
+                        style="padding: 1rem; background: rgba(239, 68, 68, 0.1); color: #ef4444; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(239, 68, 68, 0.2);">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <%= error %>
+                    </div>
+                    <% } %>
+
+                        <div class="form-group">
+                            <label class="form-label">İlan Başlığı</label>
+                            <input type="text" name="title" class="form-control"
+                                placeholder="Örn: Boğaz Manzaralı Lüks Daire" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Açıklama</label>
+                            <textarea name="description" class="form-control"
+                                placeholder="İlan hakkında detaylı bilgi giriniz..." required></textarea>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Fiyat (TL)</label>
+                                <input type="number" name="price" class="form-control" placeholder="0.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Metrekare (m²)</label>
+                                <input type="number" name="area" class="form-control" placeholder="Örn: 120">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Şehir</label>
+                                <input type="text" name="city" class="form-control" placeholder="Örn: İstanbul"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">İlçe</label>
+                                <input type="text" name="district" class="form-control" placeholder="Örn: Beşiktaş"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tam Adres</label>
+                            <input type="text" name="address" class="form-control" placeholder="Mahalle, Sokak, No...">
+                        </div>
+
+                        <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+                            <div class="form-group">
+                                <label class="form-label">İlan Türü</label>
+                                <select name="property_type" class="form-control" required
+                                    style="appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1rem;">
+                                    <option value="daire">Daire</option>
+                                    <option value="villa">Villa</option>
+                                    <option value="arsa">Arsa</option>
+                                    <option value="ofis">Ofis</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Durum</label>
+                                <select name="status" class="form-control" required
+                                    style="appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1rem;">
+                                    <option value="satilik">Satılık</option>
+                                    <option value="kiralik">Kiralık</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Oda Sayısı</label>
+                                <input type="text" name="room_count" class="form-control" placeholder="Örn: 3+1">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Kapak Görseli</label>
+                            <div style="border: 2px dashed var(--glass-border); padding: 2rem; border-radius: 12px; text-align: center; background: rgba(255,255,255,0.02); transition: all 0.3s ease;"
+                                onmouseover="this.style.borderColor='var(--primary)'"
+                                onmouseout="this.style.borderColor='var(--glass-border)'">
+                                <i class="fas fa-cloud-upload-alt"
+                                    style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                                <input type="file" name="image" class="form-control" accept="image/*"
+                                    style="cursor: pointer;">
+                                <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">PNG, JPG veya
+                                    WEBP (Max 5MB)</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Galeri Görselleri (İsteğe Bağlı, Çoklu Seçim)</label>
+                            <div style="border: 2px dashed var(--glass-border); padding: 2rem; border-radius: 12px; text-align: center; background: rgba(255,255,255,0.02); transition: all 0.3s ease;"
+                                onmouseover="this.style.borderColor='var(--primary)'"
+                                onmouseout="this.style.borderColor='var(--glass-border)'">
+                                <i class="fas fa-images"
+                                    style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                                <input type="file" name="gallery" class="form-control" accept="image/*" multiple
+                                    style="cursor: pointer;">
+                                <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">Birden fazla fotoğraf seçmek için CTRL/CMD tuşuna basılı tutun (Max 10 Adet)</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; margin-top: 3rem;">
+                            <button type="submit" class="btn-modern btn-primary"
+                                style="flex: 1; justify-content: center;">
+                                <i class="fas fa-check"></i> İlanı Yayınla
+                            </button>
+                            <a href="/admin/properties" class="btn-modern"
+                                style="background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--glass-border);">
+                                İptal Et
+                            </a>
+                        </div>
+            </form>
+        </div>
+
+        <%- include('../partials/admin/footer') %>

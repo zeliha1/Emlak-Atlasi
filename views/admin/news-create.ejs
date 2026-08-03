@@ -1,0 +1,48 @@
+<%- include('../partials/admin/header', { title: 'Haber Ekle' }) %>
+    <%- include('../partials/admin/sidebar') %>
+
+        <div class="form-card animate-fade">
+
+                        <form action="/admin/news/create?_csrf=<%= csrfToken %>" method="POST"
+                            enctype="multipart/form-data">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                            <div class="form-body">
+
+                                <% if (error) { %>
+                                    <div class="alert alert-danger">
+                                        <%= error %>
+                                    </div>
+                                    <% } %>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Haber Başlığı</label>
+                                            <input type="text" name="title" class="form-control" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Haber İçeriği</label>
+                                            <textarea name="content" class="form-control" rows="8" required></textarea>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Haber Görseli</label>
+                                            <input type="file" name="image" class="form-control" accept="image/*">
+                                            <small class="text-muted">Görsel sunucuya yüklenecek, veritabanında dosya
+                                                yolu tutulacak.</small>
+                                        </div>
+
+                            </div>
+
+                            <div style="display: flex; gap: 1rem; margin-top: 3rem;">
+                                <button type="submit" class="btn-modern btn-primary" style="flex: 1; justify-content: center;">
+                                    <i class="fas fa-check"></i> Haberi Yayınla
+                                </button>
+                                <a href="/admin/news" class="btn-modern" style="background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--glass-border);">
+                                    Vazgeç / Geri Dön
+                                </a>
+                            </div>
+                        </form>
+        </div>
+
+        <%- include('../partials/admin/footer') %>

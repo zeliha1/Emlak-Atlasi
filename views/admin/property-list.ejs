@@ -1,0 +1,82 @@
+<%- include('../partials/admin/header', { title: 'İlan Yönetimi' }) %>
+<%- include('../partials/admin/sidebar') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <a href="/admin/properties/create" class="btn-modern btn-primary">
+        <i class="fas fa-plus"></i> Yeni İlan Ekle
+    </a>
+</div>
+
+<div class="table-container animate-fade">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Görsel</th>
+                <th>Başlık</th>
+                <th>Konum</th>
+                <th>Fiyat</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (properties.length === 0) { %>
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                        <i class="fas fa-folder-open" style="font-size: 2rem; display: block; margin-bottom: 1rem;"></i>
+                        Henüz ilan eklenmemiş.
+                    </td>
+                </tr>
+            <% } %>
+
+            <% properties.forEach(item => { %>
+                <tr>
+                    <td style="font-weight: 600; color: var(--accent);">#<%= item.id %></td>
+                    <td>
+                        <div style="width: 80px; height: 50px; border-radius: 8px; overflow: hidden; background: rgba(255,255,255,0.05);">
+                            <% if (item.cover_image) { %>
+                                <img src="<%= item.cover_image %>" style="width: 100%; height: 100%; object-fit: cover;">
+                            <% } else { %>
+                                <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 0.7rem; color: var(--text-muted);">Resim Yok</div>
+                            <% } %>
+                        </div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 500;"><%= item.title %></div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);"><%= item.slug %></div>
+                    </td>
+                    <td>
+                        <i class="fas fa-map-marker-alt" style="font-size: 0.8rem; color: var(--primary);"></i>
+                        <%= item.city %> / <%= item.district %>
+                    </td>
+                    <td style="font-weight: 700; color: #10b981;">
+                        <%= Number(item.price).toLocaleString('tr-TR') %> TL
+                    </td>
+                    <td>
+                        <span style="padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; background: rgba(99, 102, 241, 0.1); color: var(--primary); border: 1px solid rgba(99, 102, 241, 0.2);">
+                            <%= item.status %>
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <a href="/ilan/<%= item.slug %>" target="_blank" class="btn-modern" style="padding: 6px; background: rgba(34, 211, 238, 0.1); color: var(--accent);">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="/admin/properties/edit/<%= item.id %>" class="btn-modern" style="padding: 6px; background: rgba(251, 191, 36, 0.1); color: #fbbf24;">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="/admin/properties/delete/<%= item.id %>" 
+                               onclick="return confirm('Bu ilanı silmek istediğinize emin misiniz?')"
+                               class="btn-modern" style="padding: 6px; background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/admin/footer') %>

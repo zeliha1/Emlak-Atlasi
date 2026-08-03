@@ -1,0 +1,54 @@
+<%- include('../partials/admin/header', { title: 'Link Düzenle' }) %>
+<%- include('../partials/admin/sidebar') %>
+
+<div style="margin-bottom: 2rem;">
+    <h3 style="margin: 0; font-size: 1.5rem;">Link Düzenle</h3>
+</div>
+
+<div class="form-card animate-fade">
+    <form action="/admin/links/edit/<%= link.id %>" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <div class="form-body">
+            <div class="mb-3">
+                <label class="form-label">Başlık</label>
+                <input type="text" name="title" class="form-control" value="<%= link.title %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">URL</label>
+                <input type="text" name="url" class="form-control" value="<%= link.url %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Konum</label>
+                <select name="location" class="form-control" required>
+                    <option value="navbar" <%= link.location === 'navbar' ? 'selected' : '' %>>Navbar (Üst Menü)</option>
+                    <option value="footer" <%= link.location === 'footer' ? 'selected' : '' %>>Footer (Alt Menü)</option>
+                    <option value="both" <%= link.location === 'both' ? 'selected' : '' %>>Her İkisi (Navbar ve Footer)</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Sıra</label>
+                <input type="number" name="sort_order" class="form-control" value="<%= link.sort_order %>">
+            </div>
+
+            <div class="mb-3" style="display: flex; align-items: center; gap: 10px; margin-top: 1rem;">
+                <input type="checkbox" name="is_active" id="is_active" class="form-check-input" style="width: 18px; height: 18px; accent-color: var(--accent);" <%= link.is_active ? 'checked' : '' %>>
+                <label for="is_active" class="form-label" style="margin-bottom: 0; cursor: pointer;">Bu link aktif olsun mu?</label>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 3rem;">
+            <button type="submit" class="btn-modern btn-primary" style="flex: 1; justify-content: center;">
+                <i class="fas fa-save"></i> Güncelle
+            </button>
+            <a href="/admin/links" class="btn-modern" style="background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--glass-border);">
+                Vazgeç / Geri Dön
+            </a>
+        </div>
+    </form>
+</div>
+
+<%- include('../partials/admin/footer') %>
